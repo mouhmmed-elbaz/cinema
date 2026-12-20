@@ -80,3 +80,5 @@ footer a{color:var(--gold2)}
   .hero h1{font-size:22px}.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
   .wtitle{font-size:20px}.rights dl{grid-template-columns:1fr}
 }
+.licnote{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.7}
+.licnote code{background:#0d1118;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px;color:#cfd6e2}

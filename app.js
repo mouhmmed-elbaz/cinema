@@ -40,6 +40,7 @@
     function drawTabs(){
       var c=counts(); tabs.innerHTML='';
       CATS.forEach(function(k){
+        if(c[k]===0) return;
         var b=el('button','chip',esc(k)+' <b>'+c[k]+'</b>');
         b.type='button'; b.setAttribute('aria-pressed', k===state.cat ? 'true':'false');
         b.onclick=function(){ state.cat=k; sync(); drawTabs(); draw(); };
@@ -131,6 +132,7 @@
     }
     html+='<dt>المصدر</dt><dd><a href="'+esc(w.src.item)+'" target="_blank" rel="noopener">صفحة العمل على أرشيف الإنترنت</a>، يُبَثّ من عندهم</dd>';
     html+='<dt>سجل الرخصة في الأرشيف</dt><dd><a href="'+esc(w.src.meta)+'" target="_blank" rel="noopener">بيانات العمل (metadata) وفيه حقل الترخيص</a></dd>';
+    html+='<dt>أساس الترخيص</dt><dd>'+(w.basis?esc(w.basis.t):'—')+'</dd>';
     html+='<dt>المجموعة في الأرشيف</dt><dd>'+esc(w.col)+'</dd>';
     html+='<dt>تاريخ التحقق</dt><dd>'+esc(w.v)+'</dd>';
     html+='</dl></div>';

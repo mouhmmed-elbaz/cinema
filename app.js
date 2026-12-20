@@ -28,7 +28,7 @@
     var years=DATA.works.map(function(w){return w.y;}).filter(Boolean);
     var mins=DATA.works.reduce(function(a,w){return a+(w.m||0);},0);
     st.innerHTML='';
-    [[DATA.works.length,'عمل'],[years.length?Math.min.apply(null,years)+'–'+Math.max.apply(null,years):'—','سنوات الإنتاج'],
+    [[DATA.works.length,'عمل'],[years.length?'<span dir="ltr">'+Math.min.apply(null,years)+'–'+Math.max.apply(null,years)+'</span>':'—','سنوات الإنتاج'],
      [Math.round(mins/60)+' ساعة','مدة المشاهدة'],[DATA.verified,'تاريخ التحقق']]
       .forEach(function(p){ var d=el('div','stat','<b>'+esc(p[0])+'</b>'+esc(p[1])); st.appendChild(d); });
 
@@ -71,9 +71,8 @@
         '<div class="ph">🎬</div>'+
         '<img loading="lazy" alt="غلاف '+esc(w.t)+'" src="'+esc(w.p)+'" onerror="this.style.display=\'none\'">'+
         '<span class="badge">'+esc(w.type)+'</span>'+
-        (w.m?'<span class="badge dur">'+fmtDur(w.m)+'</span>':'')+
         '<div class="play"><span>▶</span></div>');
-      var body=el('div','body','<h3>'+esc(w.t)+'</h3><div class="meta"><span>'+(w.y||'—')+'</span><span>·</span><span>'+esc(w.lang)+'</span></div>');
+      var body=el('div','body','<h3>'+esc(w.t)+'</h3><div class="meta"><span dir="ltr">'+(w.y||'—')+'</span>'+(w.m?'<span>·</span><span>'+fmtDur(w.m)+'</span>':'')+'<span>·</span><span>'+esc(w.lang)+'</span></div>');
       a.appendChild(poster); a.appendChild(body);
       return a;
     }
@@ -125,7 +124,11 @@
     if(w.adv) html+='<div class="adv">تنبيه: '+esc(w.adv)+'</div>';
     html+='<p class="wdesc">'+esc(w.d)+'</p>';
     html+='<div class="rights"><h2>الرخصة والمصدر</h2><dl>';
-    html+='<dt>الرخصة</dt><dd><span class="tag ok">'+esc(w.lic.n)+'</span><br><a href="'+esc(w.lic.u)+'" target="_blank" rel="noopener">'+esc(w.lic.u)+'</a></dd>';
+    if(w.lic.legacy){
+      html+='<dt>الرخصة</dt><dd><span class="tag ok">'+esc(w.lic.n)+'</span><br><span class="licnote">قيمة الرخصة المسجّلة في بيانات الأرشيف: <code dir="ltr">'+esc(w.lic.raw)+'</code> (رابط قديم لم يعد صفحة رخصة على موقع Creative Commons، لذلك نعتمد سجل الأرشيف نفسه كإثبات)</span></dd>';
+    } else {
+      html+='<dt>الرخصة</dt><dd><span class="tag ok">'+esc(w.lic.n)+'</span><br><a dir="ltr" href="'+esc(w.lic.u)+'" target="_blank" rel="noopener">'+esc(w.lic.u)+'</a></dd>';
+    }
     html+='<dt>المصدر</dt><dd><a href="'+esc(w.src.item)+'" target="_blank" rel="noopener">صفحة العمل على أرشيف الإنترنت</a> — يُبَثّ من عندهم</dd>';
     html+='<dt>سجل الرخصة في الأرشيف</dt><dd><a href="'+esc(w.src.meta)+'" target="_blank" rel="noopener">بيانات العمل (metadata) وفيه حقل الترخيص</a></dd>';
     html+='<dt>المجموعة في الأرشيف</dt><dd>'+esc(w.col)+'</dd>';

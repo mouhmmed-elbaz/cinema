@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سينما الباز — أفلام ومسلسلات ملك عام تُشاهد أونلاين</title>
+<meta name="description" content="مكتبة أفلام ومسلسلات ورسوم متحركة ووثائقيات في الملك العام أو مرخّصة Creative Commons، تُشاهد في المتصفح مباشرة من أرشيف الإنترنت. لكل عمل رخصته ومصدره وتاريخ التحقق.">
+<link rel="canonical" href="https://mouhmmed-elbaz.github.io/cinema/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="سينما الباز">
+<meta property="og:title" content="سينما الباز — أفلام ومسلسلات ملك عام">
+<meta property="og:description" content="أفلام ومسلسلات ورسوم ووثائقيات ملك عام أو مرخّصة CC، تُشاهد في المتصفح مباشرة. مع إثبات الرخصة والمصدر لكل عمل.">
+<meta property="og:url" content="https://mouhmmed-elbaz.github.io/cinema/">
+<meta property="og:locale" content="ar_AR">
+<meta name="theme-color" content="#0a0c11">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"سينما الباز","url":"https://mouhmmed-elbaz.github.io/cinema/","inLanguage":"ar","description":"مكتبة أفلام ومسلسلات في الملك العام أو مرخّصة Creative Commons، تُشاهد من أرشيف الإنترنت."}</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap hd">
+    <a class="logo" href="index.html"><span class="mark">▶</span><span>سينما الباز<small>أفلام ومسلسلات ملك عام</small></span></a>
+    <form class="search" action="index.html" method="get" role="search" onsubmit="return false">
+      <span class="ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+      <input id="q" type="search" name="q" placeholder="ابحث باسم فيلم أو مسلسل أو سنة…" aria-label="ابحث في المكتبة" autocomplete="off">
+    </form>
+  </div>
+  <nav class="wrap tabs" id="tabs" aria-label="التصنيفات"></nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>سينما مفتوحة: أفلام ومسلسلات تُشاهد قانونيًا ومجانًا</h1>
+    <p>كل عمل هنا إما في الملك العام أو مرخّص برخصة Creative Commons، مأخوذ من أرشيف الإنترنت، ويُبَث من عندهم مباشرة — لا نستضيف أي نسخة على موقعنا. في صفحة كل عمل: رخصته ورابطها، مصدره، وتاريخ التحقق منه.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="bar">
+    <span class="cnt" id="count">…</span>
+    <label class="cnt">ترتيب:
+      <select id="sort" aria-label="ترتيب النتائج">
+        <option value="new">الأحدث أولًا</option>
+        <option value="old">الأقدم أولًا</option>
+        <option value="az">أبجدي</option>
+        <option value="long">الأطول</option>
+        <option value="short">الأقصر</option>
+      </select>
+    </label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>لا يوجد عمل مطابق. جرّب كلمة أخرى أو صنفًا آخر.</div>
+  <p class="note">المشغّل يبثّ الفيلم من خوادم أرشيف الإنترنت (archive.org)، فالتشغيل يحتاج إنترنت، وقد يتوقف إذا رفع صاحب الحق اعتراضًا على نسخة الأرشيف. راجع <a href="#rights" style="color:var(--gold2)">سياسة الحقوق</a> أسفل الصفحة.</p>
+</main>
+
+<footer id="rights">
+  <div class="wrap">
+    <h3>سياسة الحقوق — كيف نختار الأعمال</h3>
+    <p>لا نعرض إلا عملًا واحدًا من حالتين: (١) عمل في <b>الملك العام</b>، أو (٢) عمل مرخّص برخصة <b>Creative Commons</b> تسمح بالعرض المجاني غير التجاري أو بالاستخدام مع نسبة العمل لصاحبه. المصدر الوحيد حاليًا هو <a href="https://archive.org" target="_blank" rel="noopener">أرشيف الإنترنت</a>، وسجل الرخصة مأخوذ من بيانات العمل نفسها على الأرشيف.</p>
+    <p>في صفحة كل عمل: اسم الرخصة ورابطها، رابط صفحة العمل الأصلية، رابط بيانات الأرشيف التي تحمل الرخصة، المجموعة التي يقع فيها العمل، وتاريخ آخر تحقق. لا نرفع أي ملف فيلم إلى هذا الموقع، ولا نبيع ولا نعرض إعلانات.</p>
+    <p>لو كنت صاحب حق على عمل هنا وترى أن تصنيفه خطأ، راسلنا عبر <a href="https://github.com/mouhmmed-elbaz/cinema/issues/new" target="_blank" rel="noopener">صفحة البلاغات</a> مع رابط العمل، وسيُزال فورًا.</p>
+    <p style="margin-top:14px;opacity:.75">سينما الباز — جزء من موقع <a href="https://mouhmmed-elbaz.github.io/tools/">أدوات الباز</a> · <a href="https://mouhmmed-elbaz.github.io/library/">مكتبة الباز للكتب</a></p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

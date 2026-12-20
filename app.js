@@ -28,9 +28,9 @@
     var years=DATA.works.map(function(w){return w.y;}).filter(Boolean);
     var mins=DATA.works.reduce(function(a,w){return a+(w.m||0);},0);
     st.innerHTML='';
-    [[DATA.works.length,'عمل'],[years.length?'<span dir="ltr">'+Math.min.apply(null,years)+'–'+Math.max.apply(null,years)+'</span>':'—','سنوات الإنتاج'],
-     [Math.round(mins/60)+' ساعة','مدة المشاهدة'],[DATA.verified,'تاريخ التحقق']]
-      .forEach(function(p){ var d=el('div','stat','<b>'+esc(p[0])+'</b>'+esc(p[1])); st.appendChild(d); });
+    [[DATA.works.length,'عمل',0],[years.length?Math.min.apply(null,years)+'–'+Math.max.apply(null,years):'—','سنوات الإنتاج',1],
+     [Math.round(mins/60)+' ساعة','مدة المشاهدة',0],[DATA.verified,'تاريخ التحقق',0]]
+      .forEach(function(p){ var d=el('div','stat','<b'+(p[2]?' dir="ltr"':'')+'>'+esc(p[0])+'</b>'+esc(p[1])); st.appendChild(d); });
 
     function counts(){
       var c={}; CATS.forEach(function(k){c[k]=0;});
